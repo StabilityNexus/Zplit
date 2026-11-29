@@ -188,3 +188,17 @@ abstract class AppTheme {
     ),
   );
 }
+
+abstract class OnboardingColors {
+  // Slide 1: Effortless Splitting (Electric Azure Blue)
+  static const Color blueAccent = Color(0xFF0091FF); // 6.06:1 contrast on dark
+  static const Color blueSkipLight = Color(0xFF0070C9); // 5.05:1 contrast on white
+
+  // Slide 2: Total Control (Green)
+  static const Color greenAccent = Color(0xFF2DA22E); // 5.90:1 contrast on dark, 3.32:1 on white
+  static const Color greenSkipLight = Color(0xFF1B7A24); // 5.45:1 contrast on white
+
+  // Slide 3: Smart Spending Insights (Purple)
+  static const Color purpleAccent = Color(0xFFC757DC); // 5.44:1 contrast on dark
+  static const Color purpleSkipLight = Color(0xFFB331CA); // 4.99:1 contrast on white
+}

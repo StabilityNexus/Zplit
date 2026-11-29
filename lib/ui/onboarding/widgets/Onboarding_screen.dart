@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:zplit/core/theme/app_theme.dart';
 import 'package:zplit/routing/App_router.dart';
 
 import 'package:zplit/ui/onboarding/widgets/onboardingpage.dart';
@@ -20,20 +21,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body:
           'Automatically split bills with friends, no manual math needed. Track who owes whom what.',
       imagePath: 'assets/images/onboarding-1.png',
-      accentColor: Color(0xFF408DD2), //blue color
+      accentColor: OnboardingColors.blueAccent,
+      skipColorLight: OnboardingColors.blueSkipLight,
     ),
     OnboardingPage(
       title: 'Total Control',
       body:
           'Zplit does not collect any personal data. All data remains in your own device.',
       imagePath: 'assets/images/onboarding-2.png',
-      accentColor: Color(0xFF2DA22E), //green color
+      accentColor: OnboardingColors.greenAccent,
+      skipColorLight: OnboardingColors.greenSkipLight,
     ),
     OnboardingPage(
       title: 'Smart Spending Insights',
       body: 'Get real-time expense reports and group spending patterns.',
       imagePath: 'assets/images/onboarding-3.png',
-      accentColor: Color(0xFFB331CA), //purple color
+      accentColor: OnboardingColors.purpleAccent,
+      skipColorLight: OnboardingColors.purpleSkipLight,
     ),
   ];
 
@@ -61,7 +65,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final activeColor = _pages[_currentPage].accentColor; //grab current slide custom color
+    final currentPage = _pages[_currentPage];
+    final activeColor = currentPage.accentColor;
+    final skipColor = currentPage.skipColor(theme.brightness);
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -78,7 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Text(
                     'skip',
                     style: theme.textTheme.labelLarge?.copyWith(
-                      color: activeColor,
+                      color: skipColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

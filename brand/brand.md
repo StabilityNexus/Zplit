@@ -22,7 +22,7 @@ Canonical branding assets live in this folder (`brand/`). App runtime assets sta
 
 ## Colors
 
-From `lib/theme/app_theme.dart`.
+From `lib/core/theme/app_theme.dart`.
 
 | Role | HEX |
 |------|-----|
@@ -45,6 +45,16 @@ From `lib/theme/app_theme.dart`.
 | Dark text primary | `#F9FAFB` |
 | Dark text secondary | `#A0A0B0` |
 | Dark text hint | `#6B6B80` |
+
+### Onboarding Accents
+
+Defined in `OnboardingColors` (`lib/core/theme/app_theme.dart`). Main accents are optimized for dark mode (≥ 5.4:1 contrast against `#0C0B10`), with dedicated `skipColorLight` overrides for light mode (≥ 4.5:1 against `#FFFFFF`).
+
+| Slide | Accent (Dark Mode / Display) | Skip Light (≥ 4.5:1 on `#FFFFFF`) |
+|-------|------------------------------|-----------------------------------|
+| Slide 1: Splitting (Blue) | `#0091FF` (6.06:1) | `#0070C9` (5.05:1) |
+| Slide 2: Control (Green) | `#2DA22E` (5.90:1 / 3.32:1) | `#1B7A24` (5.45:1) |
+| Slide 3: Insights (Purple) | `#C757DC` (5.44:1) | `#B331CA` (4.99:1) |
 
 ---
 
@@ -71,3 +81,13 @@ Material 3 default sans (no custom `fontFamily`). Scale from `TextTheme` in `app
 ## Icons
 
 - **UI:** Material Icons; active accent `#00C853`.
+
+---
+
+## Attributions & Credits
+
+Onboarding illustrations are licensed under the Storyset Free License with attribution:
+
+- **Onboarding 1:** ["Paid Idea" (Pana style) by Storyset](https://storyset.com/illustration/paid-idea/pana)
+- **Onboarding 2:** ["Privacy Policy" (Rafiki style) by Storyset](https://storyset.com/illustration/privacy-policy/rafiki)
+- **Onboarding 3:** ["Manage Money" (Amico style) by Storyset](https://storyset.com/illustration/manage-money/amico)

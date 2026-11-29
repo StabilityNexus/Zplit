@@ -5,6 +5,7 @@ class OnboardingPage extends StatelessWidget {
   final String body;
   final String imagePath;
   final Color accentColor;
+  final Color? skipColorLight;
 
   const OnboardingPage({
     super.key,
@@ -12,7 +13,11 @@ class OnboardingPage extends StatelessWidget {
     required this.body,
     required this.imagePath,
     required this.accentColor,
+    this.skipColorLight,
   });
+
+  Color skipColor(Brightness brightness) =>
+      brightness == Brightness.light ? (skipColorLight ?? accentColor) : accentColor;
 
   @override
   Widget build(BuildContext context) {
