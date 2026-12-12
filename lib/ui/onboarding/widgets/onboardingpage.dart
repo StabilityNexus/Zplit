@@ -4,13 +4,20 @@ class OnboardingPage extends StatelessWidget {
   final String title;
   final String body;
   final String imagePath;
+  final Color accentColor;
+  final Color? skipColorLight;
 
   const OnboardingPage({
     super.key,
     required this.title,
     required this.body,
     required this.imagePath,
+    required this.accentColor,
+    this.skipColorLight,
   });
+
+  Color skipColor(Brightness brightness) =>
+      brightness == Brightness.light ? (skipColorLight ?? accentColor) : accentColor;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +47,7 @@ class OnboardingPage extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: theme.textTheme.headlineLarge?.copyWith(
-              color: theme.colorScheme.primary, // Green text matching Figma
+              color: accentColor, // Custom Color
               fontWeight: FontWeight.bold,
             ),
           ),

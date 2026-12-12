@@ -105,6 +105,12 @@ Start the app locally:
 flutter run
 ```
 
+## Acknowledgements
+
+- Onboarding illustrations by [Storyset](https://storyset.com):
+  - Slide 1: [Paid Idea (Pana)](https://storyset.com/illustration/paid-idea/pana)
+  - Slide 2: [Privacy Policy (Rafiki)](https://storyset.com/illustration/privacy-policy/rafiki)
+  - Slide 3: [Manage Money (Amico)](https://storyset.com/illustration/manage-money/amico)
 
 ## Contributing
 

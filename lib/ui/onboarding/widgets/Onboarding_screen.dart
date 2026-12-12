@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:zplit/core/theme/app_theme.dart';
 import 'package:zplit/routing/App_router.dart';
 
 import 'package:zplit/ui/onboarding/widgets/onboardingpage.dart';
@@ -20,17 +21,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body:
           'Automatically split bills with friends, no manual math needed. Track who owes whom what.',
       imagePath: 'assets/images/onboarding-1.png',
+      accentColor: OnboardingColors.blueAccent,
+      skipColorLight: OnboardingColors.blueSkipLight,
     ),
     OnboardingPage(
       title: 'Total Control',
       body:
           'Zplit does not collect any personal data. All data remains in your own device.',
       imagePath: 'assets/images/onboarding-2.png',
+      accentColor: OnboardingColors.greenAccent,
+      skipColorLight: OnboardingColors.greenSkipLight,
     ),
     OnboardingPage(
       title: 'Smart Spending Insights',
       body: 'Get real-time expense reports and group spending patterns.',
       imagePath: 'assets/images/onboarding-3.png',
+      accentColor: OnboardingColors.purpleAccent,
+      skipColorLight: OnboardingColors.purpleSkipLight,
     ),
   ];
 
@@ -58,6 +65,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final currentPage = _pages[_currentPage];
+    final activeColor = currentPage.accentColor;
+    final skipColor = currentPage.skipColor(theme.brightness);
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -74,7 +84,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Text(
                     'skip',
                     style: theme.textTheme.labelLarge?.copyWith(
-                      color: theme.colorScheme.primary,
+                      color: skipColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -111,10 +121,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         height: 8,
                         decoration: BoxDecoration(
                           color: isActive
-                              ? theme.colorScheme.primary
-                              : theme.colorScheme.primary.withValues(
-                                  alpha: 0.2,
-                                ),
+                              ? activeColor
+                              : activeColor.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );
@@ -131,7 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: Material(
-                      color: theme.colorScheme.primary,
+                      color: activeColor,
                       shape: const CircleBorder(),
                       elevation: 0,
                       child: InkWell(
@@ -144,9 +152,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: theme.colorScheme.primary.withValues(
-                                  alpha: 0.15,
-                                ),
+                                color: activeColor.withValues(alpha: 0.25),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),
