@@ -111,9 +111,18 @@ void main() {
       expect(net.txUrl('0xabc'), '${net.explorerUrl}/tx/0xabc');
     });
 
-    test('defaults to a testnet', () {
-      expect(SettlementConfig.active.isTestnet, isTrue);
-    });
+    // Deployment guard: switching networks must be a deliberate change to
+    // BOTH SettlementConfig.active and this test.
+    test(
+      'active network matches the intended deployment (Ethereum mainnet)',
+      () {
+        final net = SettlementConfig.active;
+        expect(net.isTestnet, isFalse);
+        expect(net.chainId, 1);
+        expect(net.name, 'Ethereum');
+        expect(net.usdcAddress, SettlementConfig.mainnet.usdcAddress);
+      },
+    );
   });
 
   group('PendingSettlement', () {

@@ -71,5 +71,5 @@ class SettlementConfig {
   // explorer, USDC contract on that chain) and point [active] at it.
 
   /// The network settlements are sent on.
-  static const SettlementNetwork active = sepolia;
+  static const SettlementNetwork active = mainnet;
 }
