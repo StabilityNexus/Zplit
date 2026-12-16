@@ -73,6 +73,29 @@ TBD
 
 ---
 
+## Getting Started
+
+### Prerequisites
+
+- [Flutter](https://flutter.dev/docs/get-started/install) with the Dart SDK `^3.9.2`
+- [Android Studio](https://developer.android.com/studio) or [Xcode](https://developer.apple.com/xcode/) for the platform you are targeting
+- Git
+
+Run `flutter doctor` to check the toolchain before you start.
+
+### Run the app
+
+```bash
+git clone https://github.com/StabilityNexus/zplit.git
+cd zplit
+flutter pub get
+flutter run
+```
+
+Working on the app itself? The [Contributing Guide](CONTRIBUTING.md) has the fork-and-branch workflow, the code style and the pull-request checklist.
+
+---
+
 ## Contributing
 
 We welcome contributions of all kinds! Please read our [Contributing Guide](CONTRIBUTING.md) to learn about the prerequisites, local setup, how to run the app, and the full contribution workflow.
