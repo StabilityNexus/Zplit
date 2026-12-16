@@ -77,51 +77,27 @@ TBD
 
 ### Prerequisites
 
-- Flutter
-- Android Studio/Xcode
+- [Flutter](https://flutter.dev/docs/get-started/install) with the Dart SDK `^3.9.2`
+- [Android Studio](https://developer.android.com/studio) or [Xcode](https://developer.apple.com/xcode/) for the platform you are targeting
+- Git
 
-### Installation
+Run `flutter doctor` to check the toolchain before you start.
 
-#### 1. Clone the Repository
+### Run the app
 
 ```bash
 git clone https://github.com/StabilityNexus/zplit.git
 cd zplit
-```
-
-#### 2. Install Dependencies
-
-Using your preferred package manager:
-
-```bash
 flutter pub get
-```
-
-#### 3. Run the Development Server
-
-Start the app locally:
-
-```bash
 flutter run
 ```
 
+Working on the app itself? The [Contributing Guide](CONTRIBUTING.md) has the fork-and-branch workflow, the code style and the pull-request checklist.
+
+---
 
 ## Contributing
 
-We welcome contributions of all kinds! To contribute:
-
-1. Fork the repository and create your feature branch (`git checkout -b feature/AmazingFeature`).
-2. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-3. Run the development workflow commands to ensure code quality:
-   - `flutter test`
-4. Push your branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request for review.
-
-If you encounter bugs, need help, or have feature requests:
-
-- Please open an issue in this repository providing detailed information.
-- Describe the problem clearly and include any relevant logs or screenshots.
-
-We appreciate your feedback and contributions!
+We welcome contributions of all kinds! Please read our [Contributing Guide](CONTRIBUTING.md) to learn about the prerequisites, local setup, how to run the app, and the full contribution workflow.
 
 © 2025 The Stable Order.
