@@ -252,6 +252,52 @@ void main() {
       act: (bloc) => bloc.add(tCreateEvent),
       expect: () => [isA<TransactionLoading>(), isA<TransactionError>()],
     );
+
+    blocTest<TransactionBloc, TransactionState>(
+      'forwards explicit id when provided in CreateTransaction',
+      build: () {
+        when(
+          () => mockRepo.createTransaction(
+            id: any(named: 'id'),
+            fromUserPublicKey: any(named: 'fromUserPublicKey'),
+            toUserPublicKey: any(named: 'toUserPublicKey'),
+            amount: any(named: 'amount'),
+            currency: any(named: 'currency'),
+            description: any(named: 'description'),
+            tag: any(named: 'tag'),
+          ),
+        ).thenAnswer((_) async {});
+        when(
+          () => mockRepo.getAllTransactions(),
+        ).thenAnswer((_) async => tTransactions);
+        return transactionBloc;
+      },
+      act: (bloc) => bloc.add(
+        CreateTransaction(
+          id: '1797479027303',
+          fromUserPublicKey: 'pk_alice',
+          toUserPublicKey: 'pk_bob',
+          amount: BigInt.from(1000),
+          currency: 'INR',
+          description: 'Rent',
+          tag: 'Rent',
+        ),
+      ),
+      expect: () => [isA<TransactionLoading>(), isA<TransactionLoaded>()],
+      verify: (_) {
+        verify(
+          () => mockRepo.createTransaction(
+            id: '1797479027303',
+            fromUserPublicKey: 'pk_alice',
+            toUserPublicKey: 'pk_bob',
+            amount: BigInt.from(1000),
+            currency: 'INR',
+            description: 'Rent',
+            tag: 'Rent',
+          ),
+        ).called(1);
+      },
+    );
   });
 
   group('SignAsSender', () {
