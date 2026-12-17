@@ -57,6 +57,7 @@ class TransactionBloc extends Bloc<TransactionEvent, TransactionState> {
     emit(TransactionLoading());
     try {
       await _transactionRepository.createTransaction(
+        id: event.id,
         fromUserPublicKey: event.fromUserPublicKey,
         toUserPublicKey: event.toUserPublicKey,
         amount: event.amount,

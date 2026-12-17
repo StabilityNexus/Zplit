@@ -8,6 +8,7 @@ class GetTransactionById extends TransactionEvent {
 }
 
 class CreateTransaction extends TransactionEvent {
+  final String? id;
   final String fromUserPublicKey;
   final String toUserPublicKey;
   final BigInt amount;
@@ -16,6 +17,7 @@ class CreateTransaction extends TransactionEvent {
   final String? tag;
 
   CreateTransaction({
+    this.id,
     required this.fromUserPublicKey,
     required this.toUserPublicKey,
     required this.amount,

@@ -292,6 +292,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
       context.read<TransactionBloc>().add(
         CreateTransaction(
+          id: txnId,
           fromUserPublicKey: me,
           toUserPublicKey: _selectedFriendPublicKey!,
           amount: signedAmountBigInt,

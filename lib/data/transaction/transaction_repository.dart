@@ -48,6 +48,7 @@ class TransactionRepositoryImpl implements TransactionRepository {
 
   @override
   Future<void> createTransaction({
+    String? id,
     required String fromUserPublicKey,
     required String toUserPublicKey,
     required BigInt amount,
@@ -57,7 +58,7 @@ class TransactionRepositoryImpl implements TransactionRepository {
   }) {
     return _transactionsDao.insert(
       TransactionsTableCompanion.insert(
-        id: _uuid.v4(),
+        id: id ?? _uuid.v4(),
         fromUserPublicKey: fromUserPublicKey,
         toUserPublicKey: toUserPublicKey,
         amount: amount,

@@ -6,6 +6,7 @@ abstract class TransactionRepository {
   Future<TransactionModel?> getTransactionById(String id);
 
   Future<void> createTransaction({
+    String? id,
     required String fromUserPublicKey,
     required String toUserPublicKey,
     required BigInt amount,
