@@ -486,7 +486,10 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title, style: theme.textTheme.headlineMedium),
+            Expanded(
+              child: Text(title, style: theme.textTheme.headlineMedium),
+            ),
+            const SizedBox(width: 8),
             Switch(
               value: value,
               onChanged: onChanged,
@@ -526,8 +529,15 @@ class _InviteFriendsScreenState extends State<InviteFriendsScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Proximity Sharing', style: theme.textTheme.headlineMedium),
+            Expanded(
+              child: Text(
+                'Proximity Sharing',
+                style: theme.textTheme.headlineMedium,
+              ),
+            ),
+            const SizedBox(width: 8),
             Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 if (_proximityEnabled)
                   GestureDetector(

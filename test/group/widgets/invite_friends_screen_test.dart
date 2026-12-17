@@ -497,6 +497,25 @@ void main() {
       expect(find.text('Everyone Nearby'), findsOneWidget);
       expect(find.text('Contacts Only'), findsNothing);
     });
+
+    testWidgets(
+      'enabling Proximity does not overflow on narrow mobile screens',
+      (tester) async {
+        tester.view.physicalSize = const Size(384, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(wrap());
+        await tester.pump();
+
+        await tapVisible(tester, switchAt(1));
+        await tester.pump();
+
+        expect(find.text('Contacts Only'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 
   group('InviteFriendsScreen – NFC', () {
