@@ -117,7 +117,12 @@ class WifiDirectTransportService {
     if (_enabled) return;
     _enabled = true;
     _controller.add(WifiSearching());
-    await _attemptScanThenHost(myDisplayName);
+    try {
+      await _attemptScanThenHost(myDisplayName);
+    } catch (_) {
+      await disable();
+      rethrow;
+    }
   }
 
   Future<void> _attemptScanThenHost(String myDisplayName) async {

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:zplit/core/services/wifi_direct_Service.dart';
 
@@ -32,17 +33,31 @@ class WifiBloc extends Bloc<WifiEvent, WifiState> {
       emit(state.copyWith(permissionDenied: true, enabled: false));
       return;
     }
-    await _service.ensureServicesEnabled();
+    try {
+      await _service.ensureServicesEnabled();
 
-    emit(
-      state.copyWith(
-        enabled: true,
-        permissionDenied: false,
-        isSearching: true,
-        clearError: true,
-      ),
-    );
-    await _service.enable(e.myDisplayName);
+      emit(
+        state.copyWith(
+          enabled: true,
+          permissionDenied: false,
+          isSearching: true,
+          clearError: true,
+        ),
+      );
+      await _service.enable(e.myDisplayName);
+    } catch (err) {
+      await _service.disable();
+      final msg = err is PlatformException && err.code == 'BLUETOOTH_DISABLED'
+          ? 'Please enable Bluetooth to use Wi-Fi Direct discovery.'
+          : 'Wi-Fi Direct failed: $err';
+      emit(
+        state.copyWith(
+          enabled: false,
+          isSearching: false,
+          errorMessage: msg,
+        ),
+      );
+    }
   }
 
   Future<void> _onSendPayload(
