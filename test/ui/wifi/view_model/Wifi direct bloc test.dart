@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:zplit/core/services/wifi_direct_Service.dart';
@@ -85,6 +86,39 @@ void main() {
       build: buildBloc,
       act: (bloc) => bloc.add(WifiToggled(false, 'Alex')),
       expect: () => [const WifiState()],
+      verify: (_) {
+        verify(() => mockService.disable()).called(greaterThan(0));
+      },
+    );
+
+    blocTest<WifiBloc, WifiState>(
+      'disables and emits errorMessage when enable() throws BLUETOOTH_DISABLED',
+      setUp: () {
+        when(
+          () => mockService.ensurePermissions(),
+        ).thenAnswer((_) async => true);
+        when(() => mockService.enable(any())).thenThrow(
+          PlatformException(
+            code: 'BLUETOOTH_DISABLED',
+            message: 'Bluetooth is not enabled.',
+          ),
+        );
+      },
+      build: buildBloc,
+      act: (bloc) => bloc.add(WifiToggled(true, 'Alex')),
+      expect: () => [
+        isA<WifiState>()
+            .having((s) => s.enabled, 'enabled', isTrue)
+            .having((s) => s.isSearching, 'isSearching', isTrue),
+        isA<WifiState>()
+            .having((s) => s.enabled, 'enabled', isFalse)
+            .having((s) => s.isSearching, 'isSearching', isFalse)
+            .having(
+              (s) => s.errorMessage,
+              'errorMessage',
+              contains('enable Bluetooth'),
+            ),
+      ],
       verify: (_) {
         verify(() => mockService.disable()).called(greaterThan(0));
       },
